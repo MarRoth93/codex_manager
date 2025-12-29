@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# Mock Codex CLI for testing
+# Simulates codex command behavior
+
+# Handle version check
+if [[ "${1:-}" == "--version" ]]; then
+    echo "codex-mock 1.0.0 (test)"
+    exit 0
+fi
+
+# Handle exec command
+if [[ "${1:-}" == "exec" ]]; then
+    shift
+
+    # Check for --full-auto flag
+    if [[ "${1:-}" == "--full-auto" ]]; then
+        shift
+    fi
+
+    # Get the task
+    TASK="${1:-}"
+
+    if [[ -z "$TASK" ]]; then
+        echo "Error: No task provided" >&2
+        exit 1
+    fi
+
+    # Simulate successful execution
+    echo "Mock Codex: Received task"
+    echo "Task: $TASK"
+    echo "Status: Completed successfully"
+
+    # Simulate different behaviors based on task content
+    if [[ "$TASK" == *"FAIL"* ]]; then
+        echo "Error: Simulated failure" >&2
+        exit 1
+    fi
+
+    if [[ "$TASK" == *"SLOW"* ]]; then
+        sleep 3
+    fi
+
+    exit 0
+fi
+
+# Unknown command
+echo "Mock Codex: Unknown command: $*"
+exit 1
